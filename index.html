@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Para Carolina 💖</title>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+
+<style>
+:root{
+    --pink1:#ffafbd;
+    --pink2:#ffc3a0;
+    --heart:#ff4d6d;
+}
+
+*{
+    box-sizing:border-box;
+    font-family:'Segoe UI',system-ui,sans-serif;
+}
+
+body{
+    margin:0;
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    background:linear-gradient(135deg,var(--pink1),var(--pink2));
+    color:#fff;
+    overflow-x:hidden;
+}
+
+/* Fondo suave animado */
+body::before{
+    content:'';
+    position:fixed;
+    inset:0;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(255,255,255,.25), transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(255,255,255,.15), transparent 40%);
+    animation:bgMove 12s infinite alternate;
+    z-index:-1;
+}
+
+@keyframes bgMove{
+    from{transform:translateY(0)}
+    to{transform:translateY(-25px)}
+}
+
+/* Texto */
+h1{
+    margin:24px 16px 8px;
+    text-align:center;
+    font-size:1.4rem;
+    animation:fadeDown 1s ease;
+}
+
+#countdown{
+    font-size:.95rem;
+    opacity:.9;
+    margin-bottom:14px;
+    animation:pulse 2s infinite;
+}
+
+/* Envelope */
+.envelope-wrapper{
+    width:100%;
+    display:flex;
+    justify-content:center;
+}
+
+#envelope{
+    position:relative;
+    width:260px;
+    height:175px;
+    animation:float 4s ease-in-out infinite;
+    filter:drop-shadow(0 16px 26px rgba(0,0,0,.25));
+}
+
+/* Partes */
+.front{
+    position:absolute;
+    width:0;
+    height:0;
+}
+
+.pocket{
+    border-left:130px solid #f08080;
+    border-right:130px solid #f08080;
+    border-bottom:85px solid #f4978e;
+    top:90px;
+    z-index:2;
+}
+
+.flap{
+    border-left:130px solid transparent;
+    border-right:130px solid transparent;
+    border-top:85px solid #fa8072;
+    top:0;
+    transform-origin:top;
+    transition:transform .6s ease;
+    z-index:3;
+}
+
+#envelope.open .flap{
+    transform:rotateX(180deg);
+}
+
+/* Carta */
+.letter{
+    position:absolute;
+    background:#fff;
+    width:230px;
+    min-height:165px;
+    top:10px;
+    left:15px;
+    padding:14px;
+    border-radius:12px;
+    color:#444;
+    font-size:.85rem;
+    transform:translateY(55px) scale(.85);
+    opacity:0;
+    transition:.6s ease;
+    z-index:4; /* 👈 CLAVE */
+}
+
+#envelope.open .letter{
+    animation:pop .8s cubic-bezier(.18,.89,.32,1.28);
+    transform:translateY(-35px) scale(1);
+    opacity:1;
+}
+
+.words{margin:5px 0}
+
+/* Corazones */
+.hearts{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+}
+
+.heart{
+    width:14px;
+    height:14px;
+    background:var(--heart);
+    position:absolute;
+    transform:rotate(45deg);
+    animation:heartFloat 3s infinite;
+}
+
+.heart::before,
+.heart::after{
+    content:'';
+    width:14px;
+    height:14px;
+    background:var(--heart);
+    border-radius:50%;
+    position:absolute;
+}
+
+.heart::before{top:-7px}
+.heart::after{left:-7px}
+
+.a1{left:30%;animation-delay:0s}
+.a2{left:50%;animation-delay:1s}
+.a3{left:70%;animation-delay:2s}
+
+/* Botones */
+.reset{
+    display:flex;
+    gap:14px;
+    margin:22px 0 30px;
+}
+
+button{
+    padding:12px 24px;
+    border:none;
+    border-radius:22px;
+    background:var(--heart);
+    color:white;
+    font-size:.95rem;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:active{
+    transform:scale(.95);
+}
+
+/* Animaciones */
+@keyframes heartFloat{
+    0%{bottom:0;opacity:1}
+    100%{bottom:100px;opacity:0}
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-10px)}
+}
+
+@keyframes fadeDown{
+    from{opacity:0;transform:translateY(-15px)}
+    to{opacity:1}
+}
+
+@keyframes pulse{
+    0%,100%{opacity:1}
+    50%{opacity:.6}
+}
+
+/* Desktop mejora, no cambia diseño */
+@media(min-width:768px){
+    h1{font-size:1.8rem}
+    #envelope{width:300px;height:200px}
+}
+</style>
+</head>
+
+<body>
+
+<h1>Carolina, tengo una invitación especial para ti 💖</h1>
+<p id="countdown">Pronto sabrás más… ✨</p>
+
+<div class="envelope-wrapper">
+<div id="envelope">
+    <div class="front flap"></div>
+    <div class="front pocket"></div>
+
+    <div class="letter">
+        <p class="words">Hola Carolina,</p>
+        <p class="words" id="mainText">
+            Te preparé algo con mucho cariño.
+        </p>
+        <p class="words">Mañana · 7:00 pm ⏰</p>
+        <p class="words">Con amor 💕</p>
+    </div>
+
+    <div class="hearts">
+        <div class="heart a1"></div>
+        <div class="heart a2"></div>
+        <div class="heart a3"></div>
+    </div>
+</div>
+</div>
+
+<div class="reset">
+    <button id="open">Abrir</button>
+    <button id="reset">Cerrar</button>
+</div>
+
+<script>
+$("#open").click(()=>$("#envelope").addClass("open"));
+$("#reset").click(()=>$("#envelope").removeClass("open"));
+
+const target=new Date();
+target.setDate(target.getDate()+1);
+target.setHours(19,0,0,0);
+
+setInterval(()=>{
+    const now=new Date();
+    const diff=target-now;
+    const text=document.getElementById("mainText");
+    const cd=document.getElementById("countdown");
+
+    if(diff<=0){
+        cd.innerHTML="✨ Ya casi es hora…";
+        text.innerHTML="Solo quiero que estés lista para un momento especial 💖";
+    }else{
+        const h=Math.floor(diff/3600000);
+        const m=Math.floor((diff%3600000)/60000);
+        cd.innerHTML=`Faltan ${h}h ${m}m ✨`;
+    }
+},1000);
+</script>
+
+</body>
+</html>
